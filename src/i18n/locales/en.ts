@@ -1,0 +1,120 @@
+import type { Translation } from './pt-BR'
+
+export const en = {
+  meta: {
+    title: 'Menes — Developer who works with data',
+    description:
+      'Portfolio of Pedro "Menes" Pereira, a developer moving into data, based in Recife, Brazil. Projects, skills, experience and contact.',
+  },
+  a11y: {
+    skipToContent: 'Skip to content',
+    mainNav: 'Main navigation',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    switchToLight: 'Switch to light theme',
+    switchToDark: 'Switch to dark theme',
+    backToTop: 'Back to top',
+    opensInNewTab: 'opens in a new tab',
+    language: 'Language',
+  },
+  common: {
+    present: 'present',
+  },
+  nav: {
+    projects: 'Projects',
+    skills: 'Skills',
+    experience: 'Experience',
+    education: 'Education',
+    about: 'About',
+    contact: 'Contact',
+  },
+  hero: {
+    recordLabel: 'record',
+    name: 'name',
+    location: 'based in',
+    focus: 'focus',
+    status: 'status',
+    ctaProjects: 'See projects',
+    ctaContact: 'Get in touch',
+  },
+  projects: {
+    problem: 'problem',
+    approach: 'approach',
+    outcome: 'outcome',
+    role: 'my role',
+    repo: 'repository',
+    demo: 'demo',
+    unpublished: 'code not published yet',
+    privateCode: 'private code (client project)',
+    readMore: 'read problem and approach',
+    readLess: 'collapse',
+    status: {
+      active: 'ongoing',
+      completed: 'completed',
+      wip: 'in progress',
+    },
+    category: {
+      data: 'data',
+      ai: 'local ai',
+      web: 'web',
+    },
+  },
+  skills: {
+    usedIn: 'used in',
+    studying: 'studying',
+    group: {
+      data: 'data',
+      frontend: 'front-end',
+      backend: 'back-end',
+      tools: 'tools',
+    },
+  },
+  experience: {
+    stack: 'stack',
+    link: 'see platform',
+  },
+  education: {
+    certifications: 'certifications',
+    topics: 'topics',
+    status: {
+      'in-progress': 'in progress',
+      completed: 'completed',
+    },
+  },
+  about: {
+    languages: 'languages',
+    basedIn: 'based in',
+  },
+  contact: {
+    lead: 'A job, a project, a question about a repository or just a hello — I read and answer everything.',
+    direct: 'direct channels',
+    email: 'email',
+    github: 'github',
+    linkedin: 'linkedin',
+    formOff: 'The form is off for now — email works.',
+    form: {
+      legend: 'message',
+      subject: 'Portfolio — message from {{name}}',
+      name: 'name',
+      email: 'email',
+      message: 'message',
+      required: 'required',
+      submit: 'send',
+      submitting: 'sending…',
+      success: 'Message sent. I will reply soon.',
+      sendAnother: 'send another',
+      failure: 'Could not send. Try again or use email.',
+      errors: {
+        nameRequired: 'Tell me your name.',
+        emailRequired: 'I need an email to reply to.',
+        emailInvalid: 'That email does not look valid.',
+        messageRequired: 'Write the message.',
+        messageShort: 'Tell me a bit more — at least {{min}} characters.',
+      },
+    },
+  },
+  footer: {
+    rights: '© {{year}} {{name}}',
+    builtWith: 'Built with React, TypeScript and Tailwind. No trackers.',
+  },
+} satisfies Translation

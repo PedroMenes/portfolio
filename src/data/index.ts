@@ -1,0 +1,5 @@
+export { certifications, education } from './education'
+export { experience } from './experience'
+export { profile } from './profile'
+export { projects, type ProjectId } from './projects'
+export { skills } from './skills'

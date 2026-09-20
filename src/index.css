@@ -1,0 +1,165 @@
+/*
+ * Design tokens — direction "Registro" (log/dataset).
+ *
+ * Layers:
+ *   1. Primitive tokens (--canvas, --ink, ...) switch per theme via
+ *      <html data-theme="light|dark"> (set by the inline script in index.html).
+ *   2. @theme maps them into Tailwind utilities (bg-canvas, text-ink, border-line,
+ *      font-mono, ...). Components use ONLY these utilities or var(--color-*);
+ *      never raw hex values.
+ *
+ * All text/background pairs verified ≥ 4.5:1 (AA); line-strong ≥ 3:1 (1.4.11).
+ */
+
+@import 'tailwindcss';
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* `dark:` variant keyed to the data attribute, not the OS query. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------ */
+/* 1. Primitive tokens                                                 */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Surfaces */
+  --canvas: #f4f4f2; /* page background: cold paper */
+  --surface: #eaeae7; /* chips, code blocks, raised rows */
+
+  /* Text */
+  --ink: #151618; /* 16.4:1 on canvas */
+  --ink-muted: #565860; /* 6.4:1 — secondary copy */
+  --ink-subtle: #63656c; /* 5.3:1 — metadata, labels */
+
+  /* Lines */
+  --line: #d3d3cf; /* decorative grid, dividers */
+  --line-strong: #84847f; /* 3.4:1 — input borders, focus edges */
+
+  /* Accent: a single amber, used sparingly (links, active state, section markers) */
+  --accent: #a8500a; /* 5.0:1 on canvas */
+  --accent-ink: #ffffff; /* text on accent fill, 5.5:1 */
+  --accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+
+  /* Feedback (form states) */
+  --success: #2a6b2f;
+  --danger: #b3261e;
+
+  /* Motion — reduced-motion zeroes these out below */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+
+  /* Layout */
+  --header-h: 3.5rem; /* consumed by scroll-padding-top for anchor nav */
+  --content-max: 68rem;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0e0f11;
+  --surface: #17191c;
+
+  --ink: #e9e9e5; /* 15.8:1 */
+  --ink-muted: #a6a8ad; /* 8.1:1 */
+  --ink-subtle: #84868c; /* 5.3:1 */
+
+  --line: #26282c;
+  --line-strong: #686b72; /* 3.6:1 */
+
+  --accent: #f3b33d; /* 10.3:1 */
+  --accent-ink: #1a1200; /* 10.0:1 */
+  --accent-soft: color-mix(in oklab, var(--accent) 14%, transparent);
+
+  --success: #6ccf74;
+  --danger: #ff7b72;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Tailwind theme mapping                                           */
+/* ------------------------------------------------------------------ */
+
+@theme inline {
+  --color-*: initial; /* drop the default palette: no bg-blue-500 escaping into components */
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --default-transition-duration: var(--dur-base);
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+  --container-content: var(--content-max);
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Base                                                             */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv05'; /* Plex: alternate 'a'/'g' for a more technical read */
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Mono everywhere it carries "data": labels, numbers, code, section markers */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible focus for every keyboard user, in both themes */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  /* Never animate for people who asked not to */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --dur-fast: 0ms;
+      --dur-base: 0ms;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
