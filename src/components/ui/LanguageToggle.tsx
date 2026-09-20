@@ -17,7 +17,7 @@ export function LanguageToggle() {
             type="button"
             lang={locale}
             aria-pressed={active}
-            aria-label={LOCALE_LABELS[locale].name}
+            aria-label={`${LOCALE_LABELS[locale].short} — ${LOCALE_LABELS[locale].name}`}
             onClick={() => void i18n.changeLanguage(locale)}
             className={`h-full px-2.5 transition-colors ${i > 0 ? 'border-l border-line' : ''} ${
               active ? 'bg-surface text-ink' : 'text-ink-subtle hover:text-ink'

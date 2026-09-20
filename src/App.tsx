@@ -15,7 +15,7 @@ export default function App() {
     <>
       <SkipLink />
       <Header />
-      <main id={MAIN_ID} className="mx-auto max-w-content px-4 sm:px-6">
+      <main id={MAIN_ID} tabIndex={-1} className="mx-auto max-w-content px-4 outline-none sm:px-6">
         <Hero />
         <Projects />
         <Skills />

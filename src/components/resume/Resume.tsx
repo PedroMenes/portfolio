@@ -27,7 +27,7 @@ export function Resume() {
 
   return (
     <>
-      <div className="print-hidden sticky top-0 z-40 border-b border-line bg-canvas">
+      <header className="print-hidden sticky top-0 z-40 border-b border-line bg-canvas">
         <div className="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-6 py-3">
           <ButtonLink href="/" variant="secondary">
             ← {t('resume.backToSite')}
@@ -38,7 +38,7 @@ export function Resume() {
             <Button onClick={() => window.print()}>{t('resume.print')}</Button>
           </div>
         </div>
-      </div>
+      </header>
 
       <main className="mx-auto max-w-[210mm] px-6 py-10 text-[0.95rem] leading-relaxed print:p-0">
         <header className="border-b-2 border-ink pb-4">
@@ -46,7 +46,7 @@ export function Resume() {
           <p className="mt-1 text-lg text-ink-muted">{localize(profile.headline, locale)}</p>
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-ink-subtle">
             <span>{profile.location}</span>
-            <a href={`mailto:${profile.email}`} className="text-ink">
+            <a href={`mailto:${profile.email}`} className="inline-block py-1 text-ink print:py-0">
               {profile.email}
             </a>
             <Link href={profile.links.github} />
@@ -100,7 +100,7 @@ export function Resume() {
                   <Line label={t('resume.outcome')} value={localize(project.outcome, locale)} emphasis />
                   <Line label={t('resume.stack')} value={project.stack.join(' · ')} />
                   {(project.links.repo || project.links.demo) && (
-                    <p className="mt-0.5 flex flex-wrap gap-x-4 font-mono text-xs">
+                    <p className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs">
                       {project.links.repo && <Link href={project.links.repo} />}
                       {project.links.demo && <Link href={project.links.demo} />}
                     </p>
@@ -211,7 +211,7 @@ function Line({ label, value, emphasis = false }: { label: string; value: string
 
 function Link({ href }: { href: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-line underline-offset-4">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-ink underline decoration-line underline-offset-4 print:py-0">
       {displayUrl(href)}
     </a>
   )

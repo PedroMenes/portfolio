@@ -46,25 +46,27 @@ export function Hero() {
       </div>
 
       {/* The "record": who this is, as a small data sheet. */}
-      <dl className="border border-line font-mono text-sm">
-        <div className="flex items-center gap-2 border-b border-line bg-surface px-3 py-1.5 text-xs text-ink-subtle">
+      <div className="border border-line font-mono text-sm">
+        <p id="hero-registro" className="flex items-center gap-2 border-b border-line bg-surface px-3 py-1.5 text-xs text-ink-subtle">
           <span aria-hidden="true" className="text-accent">
             ▸
           </span>
           {t('hero.recordLabel')}
-        </div>
-        {record.map(({ label, value, accent }) => (
-          <div key={label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line px-3 py-2 last:border-b-0">
-            <dt className="text-ink-subtle">{label}</dt>
-            <dd className={accent ? 'text-accent' : 'text-ink'}>
-              {accent && (
-                <span aria-hidden="true" className="mr-1.5 inline-block size-1.5 translate-y-[-1px] rounded-full bg-accent" />
-              )}
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+        </p>
+        <dl aria-labelledby="hero-registro">
+          {record.map(({ label, value, accent }) => (
+            <div key={label} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-line px-3 py-2 last:border-b-0">
+              <dt className="text-ink-subtle">{label}</dt>
+              <dd className={accent ? 'text-accent' : 'text-ink'}>
+                {accent && (
+                  <span aria-hidden="true" className="mr-1.5 inline-block size-1.5 translate-y-[-1px] rounded-full bg-accent" />
+                )}
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   )
 }
