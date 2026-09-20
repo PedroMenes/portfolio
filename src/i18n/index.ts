@@ -18,11 +18,18 @@ void i18n.use(initReactI18next).init({
   returnNull: false,
 })
 
+/** Which i18n key provides <title>; the résumé entry overrides it. */
+let titleKey: 'meta.title' | 'resume.title' = 'meta.title'
+export function setDocumentTitleKey(key: typeof titleKey) {
+  titleKey = key
+  syncDocument(i18n.language)
+}
+
 /** Keep the document (lang, title, description) and the URL in step with the language. */
 function syncDocument(lng: string) {
   const locale = isLocale(lng) ? lng : DEFAULT_LOCALE
   document.documentElement.lang = locale
-  document.title = i18n.t('meta.title')
+  document.title = i18n.t(titleKey)
   document.querySelector('meta[name="description"]')?.setAttribute('content', i18n.t('meta.description'))
   writeLocaleToUrl(locale)
 }

@@ -1,0 +1,66 @@
+/*
+ * Print rules for the résumé page (/curriculo). Screen keeps the site theme;
+ * paper is always light, chrome-free, and page breaks respect entries.
+ */
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+@media print {
+  /* Paper is light regardless of the on-screen theme. Values = light tokens in index.css. */
+  :root,
+  :root[data-theme='dark'] {
+    --canvas: #ffffff;
+    --surface: #f2f2f0;
+    --ink: #151618;
+    --ink-muted: #3f4147;
+    --ink-subtle: #5a5c63;
+    --line: #c9c9c5;
+    --line-strong: #84847f;
+    --accent: #8f4308;
+    --accent-ink: #ffffff;
+    --accent-soft: transparent;
+  }
+
+  /* Density tuned so the full résumé fits two A4 pages. */
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    background: #fff !important;
+    min-height: 0;
+  }
+
+  main {
+    line-height: 1.4 !important;
+  }
+
+  main > section {
+    margin-top: 0.9rem !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  /* Keep an entry together and never orphan a heading at the page bottom. */
+  article,
+  li,
+  .avoid-break {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  /* Links stay legible on paper: no underline colour tricks, no external arrow. */
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+}

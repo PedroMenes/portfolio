@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Currículo — Pedro Pereira</title>
+    <meta name="description" content="Currículo de Pedro 'Menes' Pereira, gerado a partir do portfólio." />
+    <!-- No-flash theme bootstrap (mirrors index.html and src/lib/theme.ts). -->
+    <script>
+      ;(function () {
+        var t = null
+        try {
+          t = localStorage.getItem('theme')
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        var r = document.documentElement
+        r.setAttribute('data-theme', t)
+        r.style.colorScheme = t
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/resume-main.tsx"></script>
+  </body>
+</html>

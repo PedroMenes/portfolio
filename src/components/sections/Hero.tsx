@@ -4,6 +4,7 @@ import { ExternalLink } from '@/components/ui/ExternalLink'
 import { profile } from '@/data'
 import { useLocale } from '@/hooks/useLocale'
 import { localize } from '@/lib/localize'
+import { resumeHref } from '@/lib/resume'
 
 export function Hero() {
   const { t } = useTranslation()
@@ -34,6 +35,9 @@ export function Hero() {
           <ButtonLink href="#projetos">{t('hero.ctaProjects')}</ButtonLink>
           <ButtonLink href="#contato" variant="secondary">
             {t('hero.ctaContact')}
+          </ButtonLink>
+          <ButtonLink href={resumeHref(locale)} variant="secondary">
+            {t('hero.ctaResume')}
           </ButtonLink>
           <ExternalLink href={profile.links.github} className="ml-1 font-mono text-sm">
             github.com/{profile.handle}

@@ -13,6 +13,8 @@ export interface Profile {
   readonly headline: Localized
   readonly location: string
   readonly email: string
+  /** Canonical site URL (no trailing slash). Used by SEO tags and the résumé footer. */
+  readonly siteUrl: string
   readonly links: {
     readonly github: string
     readonly linkedin: string | null

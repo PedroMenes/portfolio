@@ -39,6 +39,7 @@ export const ptBR = {
     status: 'status',
     ctaProjects: 'Ver projetos',
     ctaContact: 'Falar comigo',
+    ctaResume: 'Currículo',
   },
   projects: {
     problem: 'problema',
@@ -115,6 +116,19 @@ export const ptBR = {
         messageShort: 'Conta um pouco mais — pelo menos {{min}} caracteres.',
       },
     },
+  },
+  resume: {
+    title: 'Currículo — Pedro Pereira',
+    print: 'Imprimir / salvar PDF',
+    backToSite: 'Voltar ao site',
+    summary: 'Resumo',
+    stack: 'Stack',
+    role: 'Papel',
+    outcome: 'Resultado',
+    certifications: 'Certificações',
+    languages: 'Idiomas',
+    site: 'Site',
+    generated: 'Gerado de {{url}} · versão {{sha}} · {{date}}',
   },
   footer: {
     rights: '© {{year}} {{name}}',

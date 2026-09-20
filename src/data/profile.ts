@@ -10,6 +10,7 @@ export const profile = {
   },
   location: 'Recife, PE',
   email: 'pereiramouton@gmail.com',
+  siteUrl: 'https://menes.vercel.app', // placeholder until the domain is decided
   links: {
     github: 'https://github.com/PedroMenes',
     linkedin: null,

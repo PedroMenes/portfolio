@@ -36,6 +36,7 @@ export const en = {
     status: 'status',
     ctaProjects: 'See projects',
     ctaContact: 'Get in touch',
+    ctaResume: 'Résumé',
   },
   projects: {
     problem: 'problem',
@@ -112,6 +113,19 @@ export const en = {
         messageShort: 'Tell me a bit more — at least {{min}} characters.',
       },
     },
+  },
+  resume: {
+    title: 'Résumé — Pedro Pereira',
+    print: 'Print / save as PDF',
+    backToSite: 'Back to the site',
+    summary: 'Summary',
+    stack: 'Stack',
+    role: 'Role',
+    outcome: 'Outcome',
+    certifications: 'Certifications',
+    languages: 'Languages',
+    site: 'Website',
+    generated: 'Generated from {{url}} · version {{sha}} · {{date}}',
   },
   footer: {
     rights: '© {{year}} {{name}}',
