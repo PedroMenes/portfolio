@@ -58,6 +58,9 @@ export default defineConfig({
     __BUILD_DATE__: JSON.stringify(BUILD_DATE),
   },
   build: {
+    // Never inline assets as data: URIs — keeps the CSP strict (font-src 'self')
+    // and lets hashed font files be cached instead of re-shipped in the JS.
+    assetsInlineLimit: 0,
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
