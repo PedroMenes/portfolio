@@ -81,6 +81,12 @@ function ProjectEntry({ project, index }: ProjectEntryProps) {
             </span>
           )}
         </p>
+        {project.demoNote && (
+          <p className="mt-1.5 font-mono text-xs text-ink-subtle">
+            <span aria-hidden="true">// </span>
+            {localize(project.demoNote, locale)}
+          </p>
+        )}
       </header>
 
       {/* The record: outcome first, the reasoning on demand */}

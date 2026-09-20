@@ -23,6 +23,8 @@ export interface Project {
     readonly repo: string | null
     readonly demo: string | null
   }
+  /** Caveat shown next to the links, e.g. free hosting that sleeps. */
+  readonly demoNote: Localized | null
   /** Client/NDA code: shown as private instead of 'not published yet'. */
   readonly privateCode: boolean
   readonly featured: boolean
