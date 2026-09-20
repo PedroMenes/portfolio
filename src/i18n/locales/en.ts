@@ -129,6 +129,7 @@ export const en = {
   },
   footer: {
     rights: '© {{year}} {{name}}',
+    source: 'source code',
     builtWith: 'Built with React, TypeScript and Tailwind. No trackers.',
   },
 } satisfies Translation

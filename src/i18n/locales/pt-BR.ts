@@ -132,6 +132,7 @@ export const ptBR = {
   },
   footer: {
     rights: '© {{year}} {{name}}',
+    source: 'código-fonte',
     builtWith: 'Feito com React, TypeScript e Tailwind. Sem rastreadores.',
   },
 } as const

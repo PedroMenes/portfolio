@@ -14,9 +14,16 @@ export function Footer() {
           <span aria-hidden="true"> · </span>
           <span className="block sm:inline">{t('footer.builtWith')}</span>
         </p>
-        <ExternalLink href={profile.links.github} className="text-ink-muted no-underline hover:text-ink">
-          github.com/{profile.handle}
-        </ExternalLink>
+        <p className="flex flex-wrap gap-x-5">
+          <ExternalLink href={profile.links.github} className="text-ink-muted no-underline hover:text-ink">
+            github.com/{profile.handle}
+          </ExternalLink>
+          {profile.links.source && (
+            <ExternalLink href={profile.links.source} className="text-ink-muted no-underline hover:text-ink">
+              {t('footer.source')}
+            </ExternalLink>
+          )}
+        </p>
       </div>
     </footer>
   )
