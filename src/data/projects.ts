@@ -100,7 +100,7 @@ export const projects = [
         'Em uso diário, com deploy contínuo no Render. Registrar por episódio (e não só "assistindo/completo") foi a decisão que fez as estatísticas ficarem interessantes — o custo foi ter que desenhar a agregação com cuidado pra não recalcular tudo a cada render.',
       en: 'In daily use, continuously deployed on Render. Recording per episode (rather than just "watching/completed") was the decision that made the statistics interesting — the cost was having to design the aggregation carefully so the whole thing is not recomputed on every render.',
     },
-    links: { repo: 'https://github.com/PedroMenes/Animedex', demo: null },
+    links: { repo: 'https://github.com/PedroMenes/Animedex', demo: 'https://animedex-89si.onrender.com/' },
     privateCode: false,
     featured: true,
     image: null,
