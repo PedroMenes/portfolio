@@ -3,26 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Menes — Desenvolvedor que trabalha com dados</title>
+    <meta
+      name="description"
+      content="Portfólio de Pedro &quot;Menes&quot; Pereira, desenvolvedor em transição para dados em Recife. Projetos, habilidades, experiência e contato."
+    />
+    <meta name="author" content="Pedro Pereira" />
+    <link rel="canonical" href="https://pedromenes.dev.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://pedromenes.dev.br/" />
+    <link rel="alternate" hreflang="en" href="https://pedromenes.dev.br/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://pedromenes.dev.br/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Menes" />
+    <meta property="og:url" content="https://pedromenes.dev.br/" />
+    <meta property="og:title" content="Menes — Desenvolvedor que trabalha com dados" />
+    <meta
+      property="og:description"
+      content="Portfólio de Pedro &quot;Menes&quot; Pereira, desenvolvedor em transição para dados em Recife."
+    />
+    <meta property="og:image" content="https://pedromenes.dev.br/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Menes — Desenvolvedor que trabalha com dados. Recife, PE." />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Menes — Desenvolvedor que trabalha com dados" />
+    <meta
+      name="twitter:description"
+      content="Portfólio de Pedro &quot;Menes&quot; Pereira, desenvolvedor em transição para dados em Recife."
+    />
+    <meta name="twitter:image" content="https://pedromenes.dev.br/og.png" />
+
+    <!-- Icons / theme -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Menes — Desenvolvedor & Dados</title>
-    <!--
-      No-flash theme bootstrap. Runs synchronously before any paint.
-      Mirrors src/lib/theme.ts: stored choice wins, otherwise follow the OS.
-    -->
-    <script>
-      ;(function () {
-        var t = null
-        try {
-          t = localStorage.getItem('theme')
-        } catch (e) {}
-        if (t !== 'light' && t !== 'dark') {
-          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-        }
-        var r = document.documentElement
-        r.setAttribute('data-theme', t)
-        r.style.colorScheme = t
-      })()
-    </script>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f11" />
+
+    <!-- No-flash theme bootstrap: tiny, synchronous, cacheable. See public/theme-init.js -->
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -18,6 +18,8 @@ export interface Profile {
   readonly links: {
     readonly github: string
     readonly linkedin: string | null
+    /** This site's own repository, or null while private. */
+    readonly source: string | null
   }
   /** Short 'what I do', e.g. 'dados · front-end'. Shown in the hero record. */
   readonly focus: Localized

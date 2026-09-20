@@ -1,4 +1,5 @@
 import type { Profile } from '@/types'
+import { SITE_URL } from '../../site.config'
 
 export const profile = {
   name: 'Pedro Pereira',
@@ -10,10 +11,11 @@ export const profile = {
   },
   location: 'Recife, PE',
   email: 'pereiramouton@gmail.com',
-  siteUrl: 'https://menes.vercel.app', // placeholder until the domain is decided
+  siteUrl: SITE_URL,
   links: {
     github: 'https://github.com/PedroMenes',
     linkedin: null,
+    source: 'https://github.com/PedroMenes/portfolio',
   },
   focus: {
     'pt-BR': 'dados · front-end',
