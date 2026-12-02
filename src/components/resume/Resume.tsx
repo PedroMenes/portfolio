@@ -3,10 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { LanguageToggle } from '@/components/ui/LanguageToggle'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
-import { certifications, education, experience, profile, projects, skills } from '@/data'
+import { certifications, education, experience, profile, skills } from '@/data'
 import { useLocale } from '@/hooks/useLocale'
 import { formatPeriod } from '@/lib/format'
 import { localize } from '@/lib/localize'
+import { resumeProjects } from '@/lib/resume'
 import type { SkillGroup } from '@/types'
 
 const GROUPS: readonly SkillGroup[] = ['data', 'frontend', 'backend', 'tools']
@@ -88,7 +89,7 @@ export function Resume() {
 
         <ResumeSection title={t('nav.projects')}>
           <ul className="grid gap-5">
-            {projects.map((project) => (
+            {resumeProjects().map((project) => (
               <li key={project.id}>
                 <article>
                   <Heading
