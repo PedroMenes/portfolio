@@ -1,6 +1,6 @@
 import type { Image, Localized, Period } from './common'
 
-export type ProjectCategory = 'data' | 'ai' | 'web'
+export type ProjectCategory = 'data' | 'ai' | 'web' | 'mobile'
 export type ProjectStatus = 'active' | 'completed' | 'wip'
 
 export interface Project {
@@ -23,6 +23,12 @@ export interface Project {
     readonly repo: string | null
     readonly demo: string | null
   }
+  /**
+   * Set when this project is the same work an Experience entry describes.
+   * The résumé then skips it, so one job is not told twice; the site still
+   * shows both (different framing, no page budget).
+   */
+  readonly experienceId: string | null
   /** Caveat shown next to the links, e.g. free hosting that sleeps. */
   readonly demoNote: Localized | null
   /** Client/NDA code: shown as private instead of 'not published yet'. */

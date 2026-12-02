@@ -3,6 +3,34 @@ import type { Experience } from '@/types'
 /** Most recent first. */
 export const experience = [
   {
+    id: 'projeto-transformacao-voluntario',
+    organization: 'Projeto Transformação',
+    role: {
+      'pt-BR': 'Desenvolvedor voluntário (full-stack)',
+      en: 'Volunteer developer (full-stack)',
+    },
+    location: 'Recife, PE',
+    period: { start: '2026-09', end: null },
+    highlights: {
+      'pt-BR': [
+        'App Android em Flutter para um projeto social: doações de itens e dinheiro (PIX), eventos e pedidos de ajuda, com três perfis — visitante, usuário e administradora.',
+        'Backend no Supabase: modelagem do Postgres e 16 migrations de RLS, permissões por coluna e Storage, com revisão dedicada das políticas de acesso.',
+        'Fluxo de moderação ponta a ponta: o que o público publica nasce pendente e só é exibido após aprovação pelo painel da administradora, dentro do app.',
+        'CI no GitHub Actions (análise estática + testes de unidade e de widget) e workflow de release do APK; Dependabot para dependências.',
+        'Documentação por público: guia da administradora, arquitetura, banco de dados, implantação e release.',
+      ],
+      en: [
+        'Android app in Flutter for a social project: item and money donations (PIX), events and help requests, with three roles — visitor, user and coordinator.',
+        'Supabase backend: Postgres modelling and 16 migrations of RLS, column-level permissions and Storage, with a dedicated review of the access policies.',
+        'End-to-end moderation flow: anything the public posts starts out pending and is only shown after approval through the coordinator panel inside the app.',
+        'GitHub Actions CI (static analysis + unit and widget tests) and an APK release workflow; Dependabot for dependencies.',
+        'Audience-specific documentation: coordinator guide, architecture, database, deployment and release.',
+      ],
+    },
+    stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'SQL', 'GitHub Actions'],
+    link: 'https://pedromenes.github.io/projeto-transformacao-demo/',
+  },
+  {
     id: 'globo-porto-digital',
     organization: 'Porto Digital / Globo NE',
     role: {
@@ -87,3 +115,5 @@ export const experience = [
     link: null,
   },
 ] as const satisfies readonly Experience[]
+
+export type ExperienceId = (typeof experience)[number]['id']

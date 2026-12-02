@@ -58,6 +58,7 @@ export const en = {
       data: 'data',
       ai: 'local ai',
       web: 'web',
+      mobile: 'mobile',
     },
   },
   skills: {
@@ -72,7 +73,7 @@ export const en = {
   },
   experience: {
     stack: 'stack',
-    link: 'see platform',
+    link: 'see project',
   },
   education: {
     certifications: 'certifications',

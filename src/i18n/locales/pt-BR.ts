@@ -61,6 +61,7 @@ export const ptBR = {
       data: 'dados',
       ai: 'ia local',
       web: 'web',
+      mobile: 'mobile',
     },
   },
   skills: {
@@ -75,7 +76,7 @@ export const ptBR = {
   },
   experience: {
     stack: 'stack',
-    link: 'ver plataforma',
+    link: 'ver projeto',
   },
   education: {
     certifications: 'certificações',

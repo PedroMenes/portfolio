@@ -1,10 +1,54 @@
 import type { Project } from '@/types'
+import type { ExperienceId } from './experience'
 
 /**
  * Ordered by relevance to the "developer who works with data" positioning.
  * Each outcome states a real, checkable fact — no invented numbers.
+ *
+ * Order matters beyond the page: the résumé picks from the top of this list.
  */
+type TypedProject = Omit<Project, 'experienceId'> & { readonly experienceId: ExperienceId | null }
 export const projects = [
+  {
+    id: 'projeto-transformacao',
+    title: 'Projeto Transformação',
+    tagline: {
+      'pt-BR': 'App de doações, eventos e pedidos de ajuda para um projeto social — com painel de moderação para a coordenação.',
+      en: 'A donations, events and help-requests app for a social project — with a moderation panel for the coordinator.',
+    },
+    category: 'mobile',
+    status: 'active',
+    period: { start: '2026-09', end: null },
+    role: null,
+    problem: {
+      'pt-BR':
+        'Um projeto social precisava de um app onde a comunidade visse eventos, oferecesse e pedisse itens, doasse em dinheiro por PIX e pedisse ajuda — e onde a administradora moderasse tudo sozinha, sem equipe técnica nem servidor próprio para manter. Dois limites desde o começo: o público tinha que navegar sem criar conta, e quem pede ajuda não podia ficar exposto.',
+      en: 'A social project needed an app where the community could see events, offer and request items, donate money via PIX and ask for help — and where the coordinator could moderate everything alone, with no technical team and no server to maintain. Two constraints from the start: the public had to browse without creating an account, and people asking for help could not be exposed.',
+    },
+    approach: {
+      'pt-BR':
+        'App em Flutter falando direto com o Supabase pela chave pública — então quem protege os dados é o banco, não o app: 16 migrations de RLS e permissões por coluna, mais uma revisão dedicada das políticas. Conteúdo enviado pelo público nasce pendente e só aparece depois que a administradora aprova, pelo painel dentro do próprio app. As telas recebem os serviços pelo construtor, o que permite testá-las com fakes e sem rede. O app não processa pagamento: o PIX é pago no banco e confirmado à mão. CI no GitHub Actions roda análise e testes a cada push, e a release Android sai por workflow.',
+      en: 'A Flutter app talking straight to Supabase with the publishable key — so the database protects the data, not the app: 16 RLS and column-permission migrations, plus a dedicated review of the policies. Anything the public submits starts out pending and only shows up once the coordinator approves it, through a panel inside the app itself. Screens receive their services through the constructor, which makes them testable with fakes and no network. The app does not process payments: PIX is paid at the bank and confirmed by hand. GitHub Actions CI runs analysis and tests on every push, and the Android release ships from a workflow.',
+    },
+    stack: ['Flutter', 'Dart', 'Supabase', 'PostgreSQL', 'RLS', 'SQL', 'GitHub Actions'],
+    outcome: {
+      'pt-BR':
+        'Demo Android publicada (v1.0.0, build 9) com contas, doações e pedidos reais, e página própria explicando a instalação fora da Play Store. O aprendizado que levo: como o app roda no celular de quem usa e conversa direto com o banco, a autorização tem que morar no banco — nenhuma tela pode ser confiável, e cada permissão nova vira migration revisada em vez de um `if` no cliente.',
+      en: 'Android demo published (v1.0.0, build 9) with real accounts, donations and requests, plus its own page explaining installation outside the Play Store. The lesson I keep: since the app runs on the user\'s phone and talks straight to the database, authorisation has to live in the database — no screen can be trusted, and every new permission becomes a reviewed migration instead of an `if` in the client.',
+    },
+    links: {
+      repo: null,
+      demo: 'https://pedromenes.github.io/projeto-transformacao-demo/',
+    },
+    demoNote: {
+      'pt-BR': 'a demo é um APK para Android, com a instalação explicada na página; o código é privado porque o app guarda dados de pessoas reais',
+      en: 'the demo is an Android APK, with installation explained on the page; the code is private because the app holds real people\'s data',
+    },
+    experienceId: 'projeto-transformacao-voluntario',
+    privateCode: true,
+    featured: true,
+    image: null,
+  },
   {
     id: 'media-compose-dashboard',
     title: 'Media Compose Dashboard',
@@ -38,6 +82,7 @@ export const projects = [
     },
     links: { repo: null, demo: null },
     demoNote: null,
+    experienceId: 'globo-porto-digital',
     privateCode: true,
     featured: true,
     image: null,
@@ -71,6 +116,7 @@ export const projects = [
     },
     links: { repo: null, demo: null },
     demoNote: null,
+    experienceId: null,
     privateCode: false,
     featured: true,
     image: null,
@@ -107,6 +153,7 @@ export const projects = [
       'pt-BR': 'hospedado no plano grátis do Render — o primeiro acesso pode levar até um minuto para acordar',
       en: 'hosted on the Render free tier — the first visit can take up to a minute to wake up',
     },
+    experienceId: null,
     privateCode: false,
     featured: true,
     image: null,
@@ -140,6 +187,7 @@ export const projects = [
     },
     links: { repo: 'https://github.com/PedroMenes/projeto_dashboard_financeiro', demo: null },
     demoNote: null,
+    experienceId: null,
     privateCode: false,
     featured: true,
     image: null,
@@ -180,10 +228,11 @@ export const projects = [
       demo: 'https://work-up-platform.vercel.app/',
     },
     demoNote: null,
+    experienceId: 'workup-porto-digital',
     privateCode: false,
     featured: false,
     image: null,
   },
-] as const satisfies readonly Project[]
+] as const satisfies readonly TypedProject[]
 
 export type ProjectId = (typeof projects)[number]['id']
